@@ -232,6 +232,7 @@ function Mobile_Login_check({ onComplete }) {
 
                 <input
                   type="text"
+                  inputMode="tel"
                   value={phoneNo}
                   onChange={handlePhoneChange}
                   placeholder="Enter mobile number"
