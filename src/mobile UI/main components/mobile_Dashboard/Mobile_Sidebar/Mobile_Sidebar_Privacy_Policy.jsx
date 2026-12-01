@@ -99,7 +99,7 @@ function Mobile_Sidebar_Privacy_Policy({
 
             <div className="min-w-0">
               <h1 className="truncate text-[17px] font-extrabold leading-tight tracking-tight text-white">
-                Work Station
+                Jobmitra
               </h1>
 
               <p className="mt-0.5 text-[9px] font-medium text-white/80">
@@ -146,7 +146,7 @@ function Mobile_Sidebar_Privacy_Policy({
               <span className="h-5 w-1 rounded-full bg-[#3B006F]" />
 
               <p className="text-[9px] font-bold uppercase tracking-[1.2px] text-slate-500">
-                Work Station · Policies
+                Jobmitra · Policies
               </p>
             </div>
 
@@ -156,7 +156,7 @@ function Mobile_Sidebar_Privacy_Policy({
 
             <p className="mt-3 text-[12px] leading-[1.8] text-slate-600">
               Your privacy is important to us. This Privacy Policy explains
-              how Work Station collects, uses and protects your information.
+              how Jobmitra collects, uses and protects your information.
             </p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -188,8 +188,8 @@ function Mobile_Sidebar_Privacy_Policy({
           </div>
 
           <p className="mt-3 text-[12px] leading-[1.8] text-slate-600">
-            This policy describes how information submitted through Work
-            Station may be handled when you use our job-search platform.
+            This policy describes how information submitted through Jobmitra may be
+            handled when you use our job-search platform.
             Please review the sections below to understand our stated
             information practices.
           </p>
@@ -283,7 +283,7 @@ function Mobile_Sidebar_Privacy_Policy({
               </h3>
 
               <p className="mt-2 text-[12px] leading-[1.8] text-slate-600">
-                Please review these details carefully when using Work Station.
+                Please review these details carefully when using Jobmitra.
                 Any updates to this policy will be reflected on this page.
               </p>
             </div>
@@ -300,7 +300,7 @@ function Mobile_Sidebar_Privacy_Policy({
           </div>
 
           <h3 className="mt-2 text-[14px] font-extrabold tracking-tight text-[#171717]">
-            Work Station
+            Jobmitra
           </h3>
 
           <p className="mt-1 text-[11px] leading-5 text-slate-500">
@@ -308,7 +308,7 @@ function Mobile_Sidebar_Privacy_Policy({
           </p>
 
           <p className="mt-3 text-[10px] text-slate-400">
-            © {new Date().getFullYear()} Work Station. All rights reserved.
+            © {new Date().getFullYear()} Jobmitra. All rights reserved.
           </p>
         </footer>
       </main>

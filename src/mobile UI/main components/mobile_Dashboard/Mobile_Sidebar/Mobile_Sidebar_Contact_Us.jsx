@@ -101,7 +101,7 @@ function Mobile_Sidebar_Contact_Us({
             </h2>
 
             <p className="mt-3 text-[12px] leading-[1.8] text-slate-600">
-              Have a question about Work Station? Need help using our job
+              Have a question about Jobmitra? Need help using our job
               portal, or want to share a suggestion? We'd love to hear from you.
               Reach out to us by email.
             </p>

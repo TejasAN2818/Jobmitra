@@ -95,7 +95,7 @@ function Desktop_Sidebar_Home({
 
             <div className="min-w-0">
               <h1 className="truncate text-[20px] font-extrabold leading-tight tracking-tight text-white sm:text-[24px]">
-                Work Station
+                Jobmitra
               </h1>
               <p className="mt-0.5 text-[10px] font-medium text-white/80 sm:text-[11px]">
                 Find your Dream Job
@@ -124,7 +124,7 @@ function Desktop_Sidebar_Home({
           <div className="relative px-5 py-7 sm:px-8 sm:py-9">
             <span className="inline-flex items-center gap-2 rounded-full border border-purple-300 bg-[#F0E5FA] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[1.2px] text-[#3B006F]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#5A009D]" />
-              Welcome to Work Station
+              Welcome to Jobmitra
             </span>
 
             <h2 className="mt-4 max-w-2xl text-[28px] font-extrabold leading-[1.15] tracking-tight text-[#171717] sm:text-[36px]">
@@ -163,14 +163,14 @@ function Desktop_Sidebar_Home({
           </div>
         </section>
 
-        {/* About Work Station */}
+        {/* About Jobmitra */}
         <section className="mt-7 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
 
           <article className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
             <div className="flex items-center gap-2">
               <span className="h-5 w-1 rounded-full bg-[#5A009D]" />
               <p className="text-[10px] font-bold uppercase tracking-[1.3px] text-slate-500">
-                About Work Station
+                About Jobmitra
               </p>
             </div>
 
@@ -179,7 +179,7 @@ function Desktop_Sidebar_Home({
             </h2>
 
             <p className="mt-3 text-[12px] leading-6 text-slate-600 sm:text-[13px]">
-              Work Station is a job-search platform created to make finding
+              Jobmitra is a job-search platform created to make finding
               employment opportunities simple, fast and accessible for everyone.
             </p>
 
@@ -220,7 +220,7 @@ function Desktop_Sidebar_Home({
                 Getting started
               </p>
               <h2 className="mt-1 text-[21px] font-extrabold tracking-tight text-[#171717]">
-                How Work Station Works
+                How Jobmitra Works
               </h2>
             </div>
 
@@ -379,7 +379,7 @@ function Desktop_Sidebar_Home({
         {/* Footer */}
         <footer className="mt-8 border-t border-slate-200 py-5 text-center">
           <h3 className="text-[14px] font-extrabold tracking-tight text-[#171717]">
-            Work Station
+            Jobmitra
           </h3>
 
           <p className="mt-1 text-[11px] text-slate-500">
@@ -387,7 +387,7 @@ function Desktop_Sidebar_Home({
           </p>
 
           <p className="mt-3 text-[10px] text-slate-400">
-            © {new Date().getFullYear()} Work Station. All rights reserved.
+            © {new Date().getFullYear()} Jobmitra. All rights reserved.
           </p>
         </footer>
       </main>

@@ -59,7 +59,7 @@ function Mobile_Sidebar({
     },
     {
       label: 'About',
-      description: 'Learn about Work Station',
+      description: 'Learn about Jobmitra',
       icon: Info,
       onClick: onAboutClick,
     },
@@ -340,7 +340,7 @@ function Mobile_Sidebar({
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate text-[10px] font-semibold text-slate-700">
-                  Work Station
+                  Jobmitra
                 </span>
 
                 <span

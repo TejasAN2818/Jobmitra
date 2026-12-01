@@ -2,7 +2,7 @@
 
 const WEBSITE_CONFIG = {
   website: {
-    name: 'Job Mitra',
+    name: 'Jobmitra',
     tagline: 'Find your Dream Job',
     logo: '',
   },

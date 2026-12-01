@@ -30,7 +30,7 @@ function Mobile_Sidebar_About({
       number: '03',
       title: 'For Job Seekers',
       description:
-        'Work Station helps candidates discover relevant jobs and submit applications to available opportunities.',
+        'Jobmitra helps candidates discover relevant jobs and submit applications to available opportunities.',
       icon: '✓',
     },
     {

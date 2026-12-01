@@ -54,7 +54,7 @@ function Desktop_Sidebar({
     },
     {
       label: 'About',
-      description: 'Learn about Work Station',
+      description: 'Learn about Jobmitra',
       icon: Info,
       onClick: onAboutClick,
     },
@@ -285,7 +285,7 @@ function Desktop_Sidebar({
             <div className="shrink-0 border-t border-purple-200/70 bg-white/80 px-4 py-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate text-[10px] font-semibold text-slate-700">
-                  Work Station
+                  Jobmitra
                 </span>
 
                 <span className="shrink-0 rounded-full border border-purple-200 bg-purple-100 px-2 py-1 text-[8px] font-semibold uppercase tracking-wide text-slate-600">

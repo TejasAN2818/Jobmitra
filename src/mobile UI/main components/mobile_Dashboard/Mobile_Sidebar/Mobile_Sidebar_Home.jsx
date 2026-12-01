@@ -120,7 +120,7 @@ function Mobile_Sidebar_Home({
 
             <div className="min-w-0">
               <h1 className="truncate text-[17px] font-extrabold leading-tight tracking-tight text-white">
-                Work Station
+                Jobmitra
               </h1>
 
               <p className="mt-0.5 text-[9px] font-medium text-white/80">
@@ -149,7 +149,7 @@ function Mobile_Sidebar_Home({
         <section className="relative overflow-hidden rounded-2xl border border-purple-200 bg-white shadow-sm">
           <img
             src={ownerImage}
-            alt="Work Station Founder"
+            alt="Jobmitra Founder"
             className="
               block aspect-[16/9] w-full
               object-cover
@@ -159,7 +159,7 @@ function Mobile_Sidebar_Home({
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent px-4 pb-3 pt-10">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[#5A009D]" />
-              Welcome to Work Station
+              Welcome to Jobmitra
             </span>
           </div>
         </section>
@@ -217,14 +217,14 @@ function Mobile_Sidebar_Home({
         </section>
 
         {/* =====================================================
-            ABOUT WORK STATION
+            ABOUT Jobmitra
         ===================================================== */}
 
         <section className="mt-6">
           <div className="mb-3 flex items-center gap-2">
             <span className="h-5 w-1 rounded-full bg-[#5A009D]" />
             <p className="text-[10px] font-bold uppercase tracking-[1.3px] text-slate-500">
-              About Work Station
+              About Jobmitra
             </p>
           </div>
 
@@ -234,7 +234,7 @@ function Mobile_Sidebar_Home({
             </h2>
 
             <p className="mt-3 text-[12px] leading-[1.8] text-slate-600">
-              Work Station is a job-search platform created to make
+              Jobmitra is a job-search platform created to make
               finding employment opportunities simple, fast and
               accessible for everyone.
             </p>
@@ -278,7 +278,7 @@ function Mobile_Sidebar_Home({
         </section>
 
         {/* =====================================================
-            HOW WORK STATION WORKS
+            HOW Jobmitra WORKS
         ===================================================== */}
 
         <section className="mt-7">
@@ -494,7 +494,7 @@ function Mobile_Sidebar_Home({
           </div>
 
           <h3 className="mt-2 text-[15px] font-extrabold tracking-tight text-[#171717]">
-            Work Station
+            Jobmitra
           </h3>
 
           <p className="mt-1 text-[11px] leading-5 text-slate-500">
@@ -504,7 +504,7 @@ function Mobile_Sidebar_Home({
           <div className="mt-3 flex items-center justify-center gap-1.5 text-[9px] text-slate-400">
             <ShieldCheck size={12} />
             <span>
-              © {new Date().getFullYear()} Work Station. All rights reserved.
+              © {new Date().getFullYear()} Jobmitra. All rights reserved.
             </span>
           </div>
         </footer>

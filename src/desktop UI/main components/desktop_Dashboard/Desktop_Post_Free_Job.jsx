@@ -239,7 +239,7 @@ function Desktop_Post_Free_Job({ onBack, onMenuClick }) {
               </h2>
 
               <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-gray-500">
-                Thank you for choosing Work Station. Our team
+                Thank you for choosing Jobmitra. Our team
                 will contact you regarding your job posting.
               </p>
 
@@ -325,7 +325,7 @@ function Desktop_Post_Free_Job({ onBack, onMenuClick }) {
             <div className="relative z-10 max-w-2xl">
               <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-gray-800">
                 <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
-                Work Station Hiring
+                Jobmitra Hiring
               </span>
 
               <h2 className="mt-4 max-w-xl text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl lg:text-[36px]">
@@ -526,7 +526,7 @@ function Desktop_Post_Free_Job({ onBack, onMenuClick }) {
 
                   <p className="mt-3 text-center text-[10px] leading-5 text-gray-400">
                     By submitting, you agree to share these details
-                    with the Work Station team.
+                    with the Jobmitra team.
                   </p>
                 </div>
               </form>
@@ -840,7 +840,7 @@ function Desktop_Post_Free_Job({ onBack, onMenuClick }) {
           </div>
 
           <p className="pb-4 pt-6 text-center text-[10px] text-gray-400">
-            Work Station · Connecting talent with opportunity
+            Jobmitra · Connecting talent with opportunity
           </p>
         </div>
       </main>

@@ -87,7 +87,7 @@ function Desktop_Sidebar_Contact_Us({
             </h2>
 
             <p className="mt-3 max-w-2xl text-[12px] leading-6 text-slate-600 sm:text-[13px]">
-              Have a question about Work Station? Need help using our job
+              Have a question about Jobmitra? Need help using our job
               portal, or want to share a suggestion? We'd love to hear from you.
               Reach out to us by email.
             </p>

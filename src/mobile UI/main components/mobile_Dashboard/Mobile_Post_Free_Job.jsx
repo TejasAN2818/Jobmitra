@@ -227,7 +227,7 @@ function Mobile_Post_Free_Job({ onBack, onMenuClick }) {
               </h2>
 
               <p className="mt-2 text-[12px] leading-5 text-gray-500">
-                Thank you for choosing Work Station. Our team will contact
+                Thank you for choosing Jobmitra. Our team will contact
                 you regarding your job posting.
               </p>
 
@@ -283,7 +283,7 @@ function Mobile_Post_Free_Job({ onBack, onMenuClick }) {
             <div className="relative z-10">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/70 px-2.5 py-1 text-[8px] font-extrabold uppercase tracking-wider text-gray-800">
                 <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
-                Work Station Hiring
+                Jobmitra Hiring
               </span>
 
               <h1 className="mt-3 text-[21px] font-black leading-tight tracking-tight text-white">
@@ -478,14 +478,14 @@ function Mobile_Post_Free_Job({ onBack, onMenuClick }) {
 
                 <p className="mt-2 text-center text-[9px] leading-4 text-gray-400">
                   By submitting, you agree to share these details with the
-                  Work Station team.
+                  Jobmitra team.
                 </p>
               </div>
             </form>
           </section>
 
           <p className="pb-4 pt-5 text-center text-[9px] text-gray-400">
-            Work Station · Connecting talent with opportunity
+            Jobmitra · Connecting talent with opportunity
           </p>
         </div>
       </main>
