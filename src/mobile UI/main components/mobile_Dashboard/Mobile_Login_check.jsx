@@ -147,7 +147,7 @@ function Mobile_Login_check({ onComplete }) {
             </div>
 
             <h1 className="text-[13px] font-extrabold tracking-tight text-white">
-              Work <span className="text-yellow-400">Station</span>
+              Job <span className="text-yellow-400">Mitra</span>
             </h1>
           </div>
 

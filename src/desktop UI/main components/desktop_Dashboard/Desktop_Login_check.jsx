@@ -207,7 +207,7 @@ function Desktop_Login_check({ onComplete }) {
             </div>
 
             <h1 className="text-[19px] font-extrabold text-white">
-              Work <span className="text-yellow-400">Station</span>
+              Job <span className="text-yellow-400">Mitra</span>
             </h1>
           </div>
 
