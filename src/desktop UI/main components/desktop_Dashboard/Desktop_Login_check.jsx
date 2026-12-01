@@ -290,8 +290,7 @@ function Desktop_Login_check({ onComplete }) {
                   </svg>
 
                   <input
-                    type="tel"
-                    inputMode="numeric"
+                    type="text"
                     value={phoneNo}
                     onChange={handlePhoneChange}
                     placeholder="Enter mobile number"
