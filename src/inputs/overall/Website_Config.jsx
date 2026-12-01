@@ -2,14 +2,14 @@
 
 const WEBSITE_CONFIG = {
   website: {
-    name: 'Work Station',
+    name: 'Job Mitra',
     tagline: 'Find your Dream Job',
     logo: '',
   },
 
   // New contact configuration
   contact: {
-    ownerEmail: 'support@workstationjob.space',
+    ownerEmail: 'support@jobmitra.space',
   },
 }
 

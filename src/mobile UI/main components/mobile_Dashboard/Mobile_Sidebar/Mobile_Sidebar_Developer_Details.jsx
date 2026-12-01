@@ -250,7 +250,7 @@ function Mobile_Sidebar_Developer_Details({
 
             {/* LIVE WEBSITE */}
             <a
-              href="https://workstationjob.space"
+              href="https://wonderweb-technologies.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
               className="
@@ -273,7 +273,7 @@ function Mobile_Sidebar_Developer_Details({
                   Live website
                 </span>
                 <span className="mt-1 block break-all text-[12px] font-semibold text-[#171717] group-hover:text-[#3B006F]">
-                  workstationjob.space
+                   wonderweb-technologies.com
                 </span>
               </span>
             </a>

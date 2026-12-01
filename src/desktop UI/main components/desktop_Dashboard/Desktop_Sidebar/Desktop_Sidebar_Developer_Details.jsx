@@ -201,7 +201,7 @@ function Desktop_Sidebar_Developer_Details({
               </a>
 
               <a
-                href="https://workstationjob.space"
+                href="https://wonderweb-technologies.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-3 rounded-xl border border-slate-100 p-3 transition hover:border-purple-200 hover:bg-purple-50/50"
@@ -215,7 +215,7 @@ function Desktop_Sidebar_Developer_Details({
                     Live website
                   </span>
                   <span className="mt-1 block break-all text-[12px] font-semibold text-[#171717] group-hover:text-[#3B006F]">
-                    workstationjob.space
+                    wonderweb-technologies.com
                   </span>
                 </span>
               </a>
