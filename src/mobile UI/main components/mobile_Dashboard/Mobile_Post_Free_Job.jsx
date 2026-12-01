@@ -1,0 +1,688 @@
+import React, { useState } from 'react'
+import Mobile_Header from './Mobile_Header'
+import {
+  sendJobPostToGoogleSheet,
+} from '../../../inputs/overall/Post_Job_Google_Sheet_Action'
+
+function Mobile_Post_Free_Job({ onBack, onMenuClick }) {
+  const [formData, setFormData] = useState({
+    companyName: '',
+    designation: '',
+    salary: '',
+    location: '',
+    vacancy: '',
+    contactPersonName: '',
+    contactPersonNumber: '',
+  })
+
+  const [error, setError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showSuccess, setShowSuccess] = useState(false)
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }))
+
+    setError('')
+  }
+
+  const handlePhoneChange = (e) => {
+    const value = e.target.value.replace(/\D/g, '').slice(0, 10)
+
+    setFormData((previous) => ({
+      ...previous,
+      contactPersonNumber: value,
+    }))
+
+    setError('')
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+
+    if (isSubmitting) return
+
+    const companyName = formData.companyName.trim()
+    const designation = formData.designation.trim()
+    const salary = formData.salary.trim()
+    const location = formData.location.trim()
+    const vacancy = String(formData.vacancy).trim()
+    const contactPersonName = formData.contactPersonName.trim()
+    const contactPersonNumber = formData.contactPersonNumber.trim()
+
+    if (!companyName) {
+      setError('Please enter company name.')
+      return
+    }
+
+    if (!designation) {
+      setError('Please enter designation.')
+      return
+    }
+
+    if (!salary) {
+      setError('Please enter salary.')
+      return
+    }
+
+    if (!location) {
+      setError('Please enter job location.')
+      return
+    }
+
+    if (!vacancy) {
+      setError('Please enter number of vacancies.')
+      return
+    }
+
+    if (Number(vacancy) < 1) {
+      setError('Vacancy should be at least 1.')
+      return
+    }
+
+    if (!contactPersonName) {
+      setError('Please enter contact person name.')
+      return
+    }
+
+    if (!contactPersonNumber) {
+      setError('Please enter contact person number.')
+      return
+    }
+
+    if (!/^[6-9]\d{9}$/.test(contactPersonNumber)) {
+      setError('Please enter a valid 10-digit contact number.')
+      return
+    }
+
+    const jobData = {
+      companyName,
+      designation,
+      salary,
+      location,
+      vacancy: Number(vacancy),
+      contactPersonName,
+      contactPersonNumber,
+    }
+
+    setIsSubmitting(true)
+    setError('')
+
+    sendJobPostToGoogleSheet(jobData)
+      .then((result) => {
+        if (!result?.success) {
+          console.error(
+            'Background Google Sheet job post failed:',
+            result?.error
+          )
+        } else {
+          console.log('Job post successfully saved to Google Sheet.')
+        }
+      })
+      .catch((error) => {
+        console.error(
+          'Background Google Sheet job post error:',
+          error
+        )
+      })
+
+    setTimeout(() => {
+      setShowSuccess(true)
+
+      setFormData({
+        companyName: '',
+        designation: '',
+        salary: '',
+        location: '',
+        vacancy: '',
+        contactPersonName: '',
+        contactPersonNumber: '',
+      })
+
+      setIsSubmitting(false)
+    }, 1800)
+  }
+
+  const inputClass = `
+    w-full h-10 rounded-lg border border-gray-200
+    bg-gray-50/80 px-3 text-[12px] font-medium
+    text-gray-900 placeholder:text-gray-400
+    outline-none transition-all duration-200
+    hover:border-gray-300
+    focus:border-purple-500 focus:bg-white
+    focus:ring-2 focus:ring-purple-500/10
+  `
+
+  const labelClass = `
+    mb-1.5 block text-[11px] font-bold
+    tracking-wide text-gray-700
+  `
+
+  const fields = [
+    {
+      name: 'companyName',
+      label: 'Company name',
+      placeholder: 'Enter your company name',
+      type: 'text',
+    },
+    {
+      name: 'designation',
+      label: 'Job designation',
+      placeholder: 'e.g. Sales Executive',
+      type: 'text',
+    },
+    {
+      name: 'salary',
+      label: 'Salary offered',
+      placeholder: 'e.g. ₹20,000 - ₹30,000',
+      type: 'text',
+    },
+    {
+      name: 'location',
+      label: 'Job location',
+      placeholder: 'e.g. Whitefield, Bengaluru',
+      type: 'text',
+    },
+    {
+      name: 'vacancy',
+      label: 'Number of openings',
+      placeholder: 'e.g. 5',
+      type: 'number',
+    },
+  ]
+
+  // SUCCESS SCREEN
+  if (showSuccess) {
+    return (
+      <div className="fixed inset-0 flex flex-col overflow-hidden bg-[#F4F7F9]">
+        <Mobile_Header onMenuClick={onMenuClick} />
+
+        <main className="absolute inset-x-0 bottom-0 top-[58px] overflow-y-auto px-4 py-5">
+          <div className="flex min-h-[75vh] items-center justify-center">
+            <div className="w-full max-w-md rounded-[22px] border border-gray-100 bg-white p-5 text-center shadow-[0_10px_35px_rgba(59,0,111,0.08)]">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-50 text-purple-600">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-8 w-8"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+              </div>
+
+              <p className="mt-4 text-[9px] font-extrabold uppercase tracking-[1.5px] text-purple-600">
+                Submission complete
+              </p>
+
+              <h2 className="mt-2 text-[19px] font-extrabold tracking-tight text-gray-950">
+                Job posted successfully!
+              </h2>
+
+              <p className="mt-2 text-[12px] leading-5 text-gray-500">
+                Thank you for choosing Work Station. Our team will contact
+                you regarding your job posting.
+              </p>
+
+              <div className="mt-5 rounded-xl border border-purple-100 bg-purple-50/70 p-3 text-left">
+                <p className="text-[11px] font-bold text-gray-800">
+                  What happens next?
+                </p>
+                <p className="mt-1 text-[11px] leading-5 text-gray-600">
+                  Our team will review your job details and contact the
+                  person provided.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={onBack}
+                className="mt-5 h-10 w-full rounded-xl bg-gradient-to-r from-[#3B006F] to-[#5A009D] text-[12px] font-extrabold text-white shadow-sm transition active:scale-[0.99]"
+              >
+                ← Back to Jobs
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    )
+  }
+
+  return (
+    <div className="fixed inset-0 flex flex-col overflow-hidden bg-[#F4F7F9]">
+      <Mobile_Header onMenuClick={onMenuClick} />
+
+      {/* SCROLLABLE FORM AREA */}
+      <main className="absolute inset-x-0 bottom-0 top-[58px] overflow-y-auto overscroll-contain px-3 py-3 pb-[245px] sm:px-4">
+        <div className="mx-auto w-full max-w-xl">
+
+          {/* BACK BUTTON */}
+          <div className="sticky top-0 z-30 mb-3 h-0">
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Back to jobs"
+              className="absolute left-0 top-1 flex h-8 items-center justify-center gap-1.5 rounded-lg border border-purple-400 bg-gradient-to-r from-purple-600 to-purple-500 px-3 text-[11px] font-bold text-white shadow-sm ring-1 ring-purple-100 transition active:scale-95"
+            >
+              <span className="text-base leading-none">←</span>
+              Back
+            </button>
+          </div>
+
+          {/* COMPACT HERO */}
+          <section className="relative mb-4 mt-2 overflow-hidden rounded-[18px] bg-gradient-to-r from-[#3B006F] via-[#5A009D] to-[#28004A] p-4 shadow-[0_5px_15px_rgba(59,0,111,0.05)]">
+            <div className="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full border-[18px] border-white/20" />
+
+            <div className="relative z-10">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white/70 px-2.5 py-1 text-[8px] font-extrabold uppercase tracking-wider text-gray-800">
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-600" />
+                Work Station Hiring
+              </span>
+
+              <h1 className="mt-3 text-[21px] font-black leading-tight tracking-tight text-white">
+                Great teams start with
+                <span className="block">great hires.</span>
+              </h1>
+
+              <p className="mt-2 max-w-sm text-[11px] leading-[18px] text-white/80">
+                Share your vacancy details and connect with the right
+                candidates. Posting a job is free.
+              </p>
+
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                <span className="rounded-md bg-[#F0E5FA] px-2.5 py-1.5 text-[9px] font-bold text-[#3B006F]">
+                  ✓ Free job posting
+                </span>
+                <span className="rounded-md border border-black/10 bg-white/60 px-2.5 py-1.5 text-[9px] font-bold text-gray-900">
+                  Simple submission
+                </span>
+              </div>
+            </div>
+          </section>
+
+          {/* FORM CARD */}
+          <section className="overflow-hidden rounded-[18px] border border-gray-200/80 bg-white shadow-[0_3px_15px_rgba(59,0,111,0.04)]">
+            <div className="border-b border-gray-100 px-3 py-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-[18px] w-[18px]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="4" y="7" width="16" height="13" rx="2" />
+                    <path d="M9 7V4h6v3M4 12h16M10 12v2h4v-2" />
+                  </svg>
+                </div>
+
+                <div>
+                  <h2 className="text-[13px] font-extrabold text-gray-950">
+                    Create your job listing
+                  </h2>
+                  <p className="mt-0.5 text-[10px] leading-4 text-gray-500">
+                    Add the essential details candidates need.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="p-3">
+              {/* JOB INFORMATION */}
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-md bg-purple-100 text-[10px] font-extrabold text-gray-900">
+                    1
+                  </span>
+                  <h3 className="text-[12px] font-extrabold text-gray-900">
+                    Job information
+                  </h3>
+                </div>
+
+                <div className="space-y-3">
+                  {fields.map((field) => (
+                    <div key={field.name} className="min-w-0">
+                      <label htmlFor={field.name} className={labelClass}>
+                        {field.label}
+                        <span className="ml-1 text-purple-500">*</span>
+                      </label>
+
+                      <input
+                        id={field.name}
+                        type={field.type}
+                        name={field.name}
+                        min={field.type === 'number' ? 1 : undefined}
+                        value={formData[field.name]}
+                        onChange={handleChange}
+                        placeholder={field.placeholder}
+                        className={inputClass}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* CONTACT INFORMATION */}
+              <div className="mt-5 border-t border-gray-100 pt-4">
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-md bg-purple-100 text-[10px] font-extrabold text-gray-900">
+                    2
+                  </span>
+                  <div>
+                    <h3 className="text-[12px] font-extrabold text-gray-900">
+                      Hiring contact
+                    </h3>
+                    <p className="mt-0.5 text-[10px] leading-4 text-gray-500">
+                      Who should our team contact?
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <div>
+                    <label htmlFor="contactPersonName" className={labelClass}>
+                      Contact person
+                      <span className="ml-1 text-purple-500">*</span>
+                    </label>
+
+                    <input
+                      id="contactPersonName"
+                      type="text"
+                      name="contactPersonName"
+                      value={formData.contactPersonName}
+                      onChange={handleChange}
+                      placeholder="Enter full name"
+                      className={inputClass}
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contactPersonNumber"
+                      className={labelClass}
+                    >
+                      Mobile number
+                      <span className="ml-1 text-purple-500">*</span>
+                    </label>
+
+                    <div className="flex h-10 overflow-hidden rounded-lg border border-gray-200 bg-gray-50/80 transition focus-within:border-purple-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-purple-500/10">
+                      <span className="flex items-center border-r border-gray-200 px-2.5 text-[11px] font-bold text-gray-600">
+                        +91
+                      </span>
+
+                      <input
+                        id="contactPersonNumber"
+                        type="tel"
+                        name="contactPersonNumber"
+                        value={formData.contactPersonNumber}
+                        onChange={handlePhoneChange}
+                        placeholder="10-digit mobile number"
+                        inputMode="numeric"
+                        className="min-w-0 flex-1 bg-transparent px-3 text-[12px] font-medium text-gray-900 outline-none placeholder:text-gray-400"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* ERROR */}
+              {error && (
+                <div
+                  role="alert"
+                  className="mt-4 flex items-start gap-2 rounded-lg border border-purple-200 bg-purple-50 px-3 py-2.5 text-[11px] font-medium leading-4 text-purple-700"
+                >
+                  <span className="font-extrabold">!</span>
+                  <span>{error}</span>
+                </div>
+              )}
+
+              {/* SUBMIT */}
+              <div className="mt-5 border-t border-gray-100 pt-4">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3B006F] to-[#5A009D] px-4 text-[12px] font-extrabold text-white shadow-[0_4px_12px_rgba(59,0,111,0.18)] transition-all duration-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                      Submitting job...
+                    </>
+                  ) : (
+                    <>
+                      Publish Job Posting
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="h-3.5 w-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                      </svg>
+                    </>
+                  )}
+                </button>
+
+                <p className="mt-2 text-center text-[9px] leading-4 text-gray-400">
+                  By submitting, you agree to share these details with the
+                  Work Station team.
+                </p>
+              </div>
+            </form>
+          </section>
+
+          <p className="pb-4 pt-5 text-center text-[9px] text-gray-400">
+            Work Station · Connecting talent with opportunity
+          </p>
+        </div>
+      </main>
+
+     
+{/* FIXED LIVE JOB PREVIEW */}
+<div className="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-200/80 bg-white/95 px-3 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] shadow-[0_-5px_20px_rgba(59,0,111,0.10)] backdrop-blur-xl">
+  <div className="mx-auto w-full max-w-xl">
+
+    {/* Preview Header */}
+    <div className="mb-2 flex items-center justify-between">
+      <div>
+        <h3 className="text-[11px] font-extrabold text-gray-950">
+          Live Job Preview
+        </h3>
+        <p className="mt-0.5 text-[9px] text-gray-500">
+          Your job card updates as you type
+        </p>
+      </div>
+
+      <span className="inline-flex items-center gap-1 rounded-full border border-purple-200 bg-purple-50 px-2 py-1 text-[9px] font-bold text-purple-700">
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-purple-500" />
+        LIVE
+      </span>
+    </div>
+
+    {/* Job Card */}
+    <div className="rounded-[16px] border border-gray-100 bg-white p-3 shadow-[0_3px_12px_rgba(59,0,111,0.05)]">
+
+      {/* Top Section */}
+      <div className="flex min-w-0 gap-3">
+
+        {/* Company Logo / Initials */}
+        <div className="relative shrink-0">
+          <span className="absolute -left-1 -top-1 z-10 max-w-[85px] truncate rounded-full bg-purple-100 px-2 py-[3px] text-[8px] font-semibold text-purple-900">
+            Just Posted
+          </span>
+
+          <div className="flex h-[60px] w-[60px] items-center justify-center overflow-hidden rounded-[13px] border border-purple-100 bg-gradient-to-br from-purple-100 to-purple-200 px-1">
+            <span
+              className={`w-full truncate text-center text-[13px] font-extrabold transition-opacity duration-300 ${
+                formData.companyName.trim()
+                  ? "opacity-100 text-gray-950"
+                  : "opacity-35 text-gray-600"
+              }`}
+            >
+              {formData.companyName.trim()
+                ? formData.companyName.trim().split(/\s+/)[0]
+                : "ABC"}
+            </span>
+          </div>
+        </div>
+
+        {/* Job Information */}
+        <div className="min-w-0 flex-1">
+
+          {/* Designation */}
+          <h2
+            className={`line-clamp-2 break-words text-[13px] font-extrabold leading-[17px] transition-opacity duration-300 ${
+              formData.designation.trim()
+                ? "opacity-100 text-gray-950"
+                : "opacity-35 text-gray-500"
+            }`}
+          >
+            {formData.designation.trim() || "Job Designation"}
+          </h2>
+
+          {/* Company Name */}
+          <p
+            className={`mt-1 truncate text-[10px] font-medium transition-opacity duration-300 ${
+              formData.companyName.trim()
+                ? "opacity-100 text-slate-500"
+                : "opacity-35 text-slate-400"
+            }`}
+          >
+            {formData.companyName.trim() || "Company Name"}
+          </p>
+
+          {/* Salary */}
+          <div
+            className={`mt-1.5 inline-flex max-w-full items-center rounded-lg bg-purple-50 px-2 py-1 transition-opacity duration-300 ${
+              formData.salary.trim() ? "opacity-100" : "opacity-40"
+            }`}
+          >
+            <span
+              className={`truncate text-[12px] font-extrabold leading-4 ${
+                formData.salary.trim()
+                  ? "text-purple-800"
+                  : "text-purple-700"
+              }`}
+            >
+              {formData.salary.trim() || "Salary not specified"}
+            </span>
+          </div>
+
+          {/* Experience and Employment Type */}
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] text-slate-600">
+
+            <span className="inline-flex items-center gap-1 opacity-50">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="3" y="7" width="18" height="14" rx="2" />
+                <path d="M8 7V4h8v3M3 12h18" />
+              </svg>
+              Experience not specified
+            </span>
+
+            <span className="text-gray-300">•</span>
+
+            <span className="inline-flex items-center gap-1 opacity-50">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              Full Time
+            </span>
+          </div>
+
+          {/* Location */}
+          <p
+            className={`mt-1.5 flex min-w-0 items-center gap-1 text-[10px] font-bold transition-opacity duration-300 ${
+              formData.location.trim()
+                ? "opacity-100 text-gray-950"
+                : "opacity-35 text-gray-500"
+            }`}
+          >
+            <svg
+              className="shrink-0 text-purple-500"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" />
+            </svg>
+
+            <span className="truncate">
+              {formData.location.trim() || "Job location"}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      {/* Action Buttons — Visual Only */}
+      <div className="mt-3 flex items-center gap-2 border-t border-gray-100 pt-2.5">
+
+        {/* Location Button Preview */}
+        <div className="inline-flex h-[34px] flex-1 items-center justify-center gap-1.5 rounded-full border border-purple-400 bg-purple-50 px-3 text-[10px] font-bold text-gray-950">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="shrink-0 text-purple-800"
+          >
+            <path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" />
+          </svg>
+          Location
+        </div>
+
+        {/* Apply Button Preview */}
+        <div className="inline-flex h-[34px] flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-purple-500 to-purple-700 px-3 text-[11px] font-bold text-white shadow-[0_3px_8px_rgba(59,0,111,0.16)]">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M22 2 2 10.5l8.1 3.4L13.5 22 22 2Z" />
+          </svg>
+          Apply
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  )
+}
+
+export default Mobile_Post_Free_Job

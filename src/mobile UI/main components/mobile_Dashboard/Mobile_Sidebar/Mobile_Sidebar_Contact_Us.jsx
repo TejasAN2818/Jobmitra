@@ -1,0 +1,246 @@
+
+import React from 'react'
+import Mobile_Bottom_Navigation from '../Mobile_Bottom_Navigation'
+import WEBSITE_CONFIG from '../../../../inputs/overall/Website_Config'
+
+function Mobile_Sidebar_Contact_Us({
+  onMenuClick,
+  onHomeClick,
+  onJobsClick,
+  onProfileClick,
+}) {
+  const { website, contact } = WEBSITE_CONFIG
+
+  const contactTopics = [
+    'Help with job search and applications',
+    'Website issues or technical problems',
+    'Suggestions and feedback',
+    'General website enquiries',
+  ]
+
+  return (
+    <div className="min-h-screen w-full bg-[#F4F7F9] pb-24 font-sans text-[#171717]">
+
+      {/* HEADER */}
+      <header className="fixed inset-x-0 top-0 z-[100] border-b border-[#28004A] bg-gradient-to-r from-[#3B006F] via-[#5A009D] to-[#28004A]">
+        <div className="flex h-[58px] items-center justify-between px-3">
+
+          {/* MENU AND WEBSITE BRAND */}
+          <div className="flex min-w-0 items-center gap-2.5">
+
+            <button
+              type="button"
+              onClick={onMenuClick}
+              aria-label="Open menu"
+              className="
+                flex h-9 w-9 shrink-0 flex-col items-center
+                justify-center gap-[4px] rounded-xl bg-white
+                shadow-sm transition duration-200
+                hover:bg-[#F0E5FA] active:scale-95
+                focus-visible:outline-none focus-visible:ring-2
+                focus-visible:ring-[#5A009D] focus-visible:ring-offset-2
+                focus-visible:ring-offset-[#3B006F]
+              "
+            >
+              <span className="h-[2px] w-5 rounded-full bg-[#3B006F]" />
+              <span className="h-[2px] w-5 rounded-full bg-[#3B006F]" />
+              <span className="h-[2px] w-5 rounded-full bg-[#3B006F]" />
+            </button>
+
+            <div className="min-w-0">
+              <h1 className="truncate text-[17px] font-extrabold leading-tight tracking-tight text-white">
+                {website.name}
+              </h1>
+
+              <p className="mt-0.5 truncate text-[9px] font-medium text-white/80">
+                {website.tagline}
+              </p>
+            </div>
+          </div>
+
+          {/* POST JOBS */}
+          <button
+            type="button"
+            onClick={onJobsClick}
+            className="
+              flex shrink-0 items-center gap-1.5 rounded-full
+              bg-[#3B006F] px-2.5 py-2 text-[10px] font-bold text-white
+              shadow-sm transition duration-200
+              hover:bg-slate-800 active:scale-95
+            "
+          >
+            Post Jobs
+
+            <span className="rounded-full bg-[#5A009D] px-2 py-1 text-[9px] font-extrabold leading-none text-white">
+              Free
+            </span>
+          </button>
+        </div>
+      </header>
+
+      {/* CONTACT CONTENT */}
+      <main className="mx-auto w-full max-w-[600px] px-4 pb-6 pt-[76px]">
+
+        {/* PAGE INTRODUCTION */}
+        <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+
+          <div className="h-1.5 bg-[#5A009D]" />
+
+          <div className="p-4">
+
+            <div className="flex items-center gap-2">
+              <span className="h-5 w-1 rounded-full bg-[#3B006F]" />
+
+              <p className="text-[9px] font-bold uppercase tracking-[1.2px] text-slate-500">
+                We're here to help
+              </p>
+            </div>
+
+            <h2 className="mt-3 text-[26px] font-extrabold leading-tight tracking-tight text-[#171717]">
+              Contact Us
+            </h2>
+
+            <p className="mt-3 text-[12px] leading-[1.8] text-slate-600">
+              Have a question about Work Station? Need help using our job
+              portal, or want to share a suggestion? We'd love to hear from you.
+              Reach out to us by email.
+            </p>
+
+          </div>
+        </section>
+
+        {/* CONTACT OPTIONS */}
+        <section className="mt-4 grid grid-cols-1 gap-3">
+
+          {/* EMAIL SUPPORT CARD */}
+          <article className="
+            group rounded-2xl border border-slate-200/80
+            bg-white p-4 shadow-sm
+            transition duration-200
+            hover:border-purple-300 hover:shadow-md
+          ">
+
+            <div className="
+              flex h-11 w-11 items-center justify-center
+              rounded-xl bg-[#F0E5FA] text-xl font-bold
+              text-[#3B006F] transition-colors
+              group-hover:bg-[#5A009D] group-hover:text-white
+            ">
+              @
+            </div>
+
+            <h3 className="mt-4 text-[15px] font-bold text-[#171717]">
+              Email Support
+            </h3>
+
+            <p className="mt-2 text-[12px] leading-[1.8] text-slate-500">
+              Contact our website team for questions, technical assistance,
+              feedback or other website-related enquiries.
+            </p>
+
+            <a
+              href={`mailto:${contact.ownerEmail}`}
+              className="
+                mt-4 inline-flex max-w-full items-start gap-2
+                break-all text-[12px] font-bold leading-5
+                text-[#3B006F] transition-colors
+                hover:text-[#171717]
+                focus-visible:outline-none focus-visible:underline
+              "
+            >
+              <span className="min-w-0 break-all">
+                {contact.ownerEmail}
+              </span>
+
+              <span className="shrink-0" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+
+            <p className="mt-3 text-[10px] leading-5 text-slate-400">
+              Select the email address to contact us.
+            </p>
+
+          </article>
+
+          {/* GENERAL ENQUIRIES CARD */}
+          <article className="
+            rounded-2xl border border-slate-200/80
+            bg-white p-4 shadow-sm
+          ">
+
+            <div className="
+              flex h-11 w-11 items-center justify-center
+              rounded-xl bg-[#F4F7F9] text-lg font-bold
+              text-[#3B006F]
+            ">
+              ?
+            </div>
+
+            <h3 className="mt-4 text-[15px] font-bold text-[#171717]">
+              How can we help?
+            </h3>
+
+            <p className="mt-2 text-[12px] leading-[1.8] text-slate-500">
+              You can contact us regarding:
+            </p>
+
+            <ul className="mt-3 space-y-3">
+              {contactTopics.map((item) => (
+                <li
+                  key={item}
+                  className="
+                    flex items-start gap-2.5
+                    text-[11px] leading-[1.7] text-slate-600
+                  "
+                >
+                  <span className="
+                    mt-0.5 flex h-4 w-4 shrink-0
+                    items-center justify-center rounded-full
+                    bg-[#F4F7F9] text-[9px] font-bold
+                    text-[#3B006F]
+                  ">
+                    ✓
+                  </span>
+
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+          </article>
+
+        </section>
+
+        {/* FOOTER */}
+        <footer className="mt-7 border-t border-slate-200 py-5 text-center">
+
+          <h3 className="text-[14px] font-extrabold tracking-tight text-[#171717]">
+            {website.name}
+          </h3>
+
+          <p className="mt-1 text-[11px] text-slate-500">
+            {website.tagline}
+          </p>
+
+          <p className="mt-3 text-[10px] leading-5 text-slate-400">
+            © {new Date().getFullYear()} {website.name}. All rights reserved.
+          </p>
+
+        </footer>
+
+      </main>
+
+      {/* EXISTING BOTTOM NAVIGATION */}
+      <Mobile_Bottom_Navigation
+        activeTab=""
+        onHomeClick={onHomeClick}
+        onJobsClick={onJobsClick}
+        onProfileClick={onProfileClick}
+      />
+
+    </div>
+  )
+}
+
+export default Mobile_Sidebar_Contact_Us
